@@ -21,6 +21,6 @@ yosys -q -p "read_verilog -sv blinker.sv; synth_ecp5 -top blinker -json $BUILD/b
 
 echo "--- [4/4] nextpnr-ecp5 place-and-route (LFE5U-85F)"
 nextpnr-ecp5 --85k --package CABGA381 --speed 6 --json "$BUILD/blinker.json" \
-  --freq 100 2>&1 | grep -E "Max frequency|Device utilisation.*(TRELLIS_FF|LUT)" | head -5
+  --freq 100 2>&1 | grep -E "Max frequency|TRELLIS_FF:|LUT4:" | head -6
 
 echo "SMOKE_FLOW_PASS"
