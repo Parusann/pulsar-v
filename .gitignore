@@ -1,0 +1,41 @@
+# Simulation build outputs
+obj_dir/
+sim_build/
+__pycache__/
+*.pyc
+*.vvp
+*.vcd
+*.fst
+*.fst.hier
+results.xml
+
+# Software build outputs
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+
+# Formal work directories (curated logs are committed under verif/formal/logs/)
+verif/formal/riscv-formal/
+verif/formal/work*/
+*_work/
+
+# riscof work directory (the HTML report is committed under docs/compliance/)
+compliance/riscof_work/
+
+# Synthesis build directory (reports are committed under synth/reports/)
+synth/build/
+
+# Logs are not committed except curated evidence
+*.log
+!docs/**/*.log
+!verif/formal/logs/*.log
+!synth/reports/*.log
+
+# Editor and OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
