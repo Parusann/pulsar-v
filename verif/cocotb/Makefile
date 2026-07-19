@@ -1,5 +1,5 @@
 # Run the full cocotb suite: make -C verif/cocotb
-SUBDIRS = alu decoder core_sc
+SUBDIRS = alu decoder hazard btb core_sc core_pipe
 
 .PHONY: all $(SUBDIRS) regfile
 

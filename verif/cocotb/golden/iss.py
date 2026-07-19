@@ -103,6 +103,7 @@ class Iss:
         self.exited = False
         self.exit_code = 0
         self.mem_writes = set()  # word addresses touched by stores
+        self.reg_writes = set()  # registers architecturally written
 
     # -- memory ------------------------------------------------------------
     def read_word(self, waddr):
@@ -155,7 +156,7 @@ class Iss:
             return u32(self.instret >> 32)
         if addr in CSR_CUSTOM:
             return self.custom[addr]
-        raise Trap(CAUSE_ILLEGAL, 0)  # tval patched by caller
+        raise Trap(CAUSE_ILLEGAL, 0)  # unreachable: execute() checks KNOWN_CSRS first
 
     def csr_write(self, addr, value):
         if addr == CSR_MSTATUS:
@@ -175,8 +176,10 @@ class Iss:
             self.mie = value
         elif addr == CSR_MINSTRET:
             self.instret = (self.instret & ~MASK32) | value
+            self._instret_written = True  # write precedence over the increment
         elif addr == CSR_MINSTRETH:
             self.instret = (self.instret & MASK32) | (value << 32)
+            self._instret_written = True
         elif addr in CSR_CUSTOM:
             self.custom[addr] = value
         # misa/mstatush/mip/mcycle(h): legal writes, ignored or timing-only
@@ -195,9 +198,11 @@ class Iss:
         instr = self.read_word(self.pc)
         pc = self.pc
         self._wr_log = None
+        self._instret_written = False
         try:
             next_pc = self.execute(instr)
-            self.instret += 1
+            if not self._instret_written:
+                self.instret += 1
             self.pc = next_pc
         except Trap as t:
             self.take_trap(t.cause, t.tval)
@@ -223,6 +228,7 @@ class Iss:
         def wr(value):
             if rd != 0:
                 self.regs[rd] = u32(value)
+                self.reg_writes.add(rd)
                 self._wr_log = (rd, u32(value))
 
         if opcode == 0x37:  # lui

@@ -1,0 +1,44 @@
+riscv-tests rv32ui on core=pipe sim=verilator march=rv32i_zicsr_zifencei
+  add                      PASS                590 cycles
+  addi                     PASS                331 cycles
+  and                      PASS                610 cycles
+  andi                     PASS                287 cycles
+  auipc                    PASS                127 cycles
+  beq                      PASS                432 cycles
+  bge                      PASS                468 cycles
+  bgeu                     PASS                493 cycles
+  blt                      PASS                432 cycles
+  bltu                     PASS                457 cycles
+  bne                      PASS                436 cycles
+  fence_i                  PASS                377 cycles
+  jal                      PASS                124 cycles
+  jalr                     PASS                204 cycles
+  lb                       PASS                344 cycles
+  lbu                      PASS                344 cycles
+  ld_st                    PASS               1124 cycles
+  lh                       PASS                360 cycles
+  lhu                      PASS                369 cycles
+  lui                      PASS                130 cycles
+  lw                       PASS                374 cycles
+  ma_data                  SKIP (requires hardware misaligned access; core traps by design)
+  or                       PASS                613 cycles
+  ori                      PASS                294 cycles
+  sb                       PASS                583 cycles
+  sh                       PASS                636 cycles
+  simple                   PASS                104 cycles
+  sll                      PASS                618 cycles
+  slli                     PASS                330 cycles
+  slt                      PASS                584 cycles
+  slti                     PASS                326 cycles
+  sltiu                    PASS                326 cycles
+  sltu                     PASS                584 cycles
+  sra                      PASS                637 cycles
+  srai                     PASS                345 cycles
+  srl                      PASS                631 cycles
+  srli                     PASS                339 cycles
+  st_ld                    PASS                548 cycles
+  sub                      PASS                582 cycles
+  sw                       PASS                643 cycles
+  xor                      PASS                612 cycles
+  xori                     PASS                296 cycles
+SUMMARY: 41/41 passed

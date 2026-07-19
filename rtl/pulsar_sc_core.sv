@@ -229,6 +229,7 @@ module pulsar_sc_core #(
       .mret_i(is_mret && !trap),
       .mtvec_o(mtvec),
       .mepc_o(mepc),
+      .instret_adj_i(2'b00),
       .instret_i(retire),
       .ldstall_i(1'b0),
       .flush_i(1'b0),

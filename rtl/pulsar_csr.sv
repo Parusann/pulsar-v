@@ -30,6 +30,10 @@ module pulsar_csr (
     output logic [31:0] mtvec_o,
     output logic [31:0] mepc_o,
 
+    // Older instructions still in flight past the CSR read stage; added to
+    // minstret/instret reads so software sees an architecturally exact count.
+    input  logic [1:0]  instret_adj_i,
+
     // Event strobes
     input  logic        instret_i,
     input  logic        ldstall_i,
@@ -72,6 +76,9 @@ module pulsar_csr (
   logic [31:0] mstatus_value;
   assign mstatus_value = {19'b0, 2'b11, 3'b0, mstatus_mpie_q, 3'b0, mstatus_mie_q, 3'b0};
 
+  logic [63:0] instret_eff;
+  assign instret_eff = minstret_q + {62'b0, instret_adj_i};
+
   logic known;
   always_comb begin
     known = 1'b1;
@@ -88,12 +95,12 @@ module pulsar_csr (
       CsrMip:       rdata_o = 32'b0;
       CsrMcycle:    rdata_o = mcycle_q[31:0];
       CsrMcycleh:   rdata_o = mcycle_q[63:32];
-      CsrMinstret:  rdata_o = minstret_q[31:0];
-      CsrMinstreth: rdata_o = minstret_q[63:32];
+      CsrMinstret:  rdata_o = instret_eff[31:0];
+      CsrMinstreth: rdata_o = instret_eff[63:32];
       CsrCycle:     rdata_o = mcycle_q[31:0];
       CsrCycleh:    rdata_o = mcycle_q[63:32];
-      CsrInstret:   rdata_o = minstret_q[31:0];
-      CsrInstreth:  rdata_o = minstret_q[63:32];
+      CsrInstret:   rdata_o = instret_eff[31:0];
+      CsrInstreth:  rdata_o = instret_eff[63:32];
       CsrMvendorid: rdata_o = 32'b0;
       CsrMarchid:   rdata_o = 32'b0;
       CsrMimpid:    rdata_o = 32'b0;
