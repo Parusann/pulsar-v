@@ -88,6 +88,21 @@ install_venv() {
   step "venv OK"
 }
 
+install_distro_iverilog() {
+  # cocotb's VPI library links the system libpython, which requires a
+  # glibc-matched simulator: the distro Icarus build, not the oss-cad-suite one
+  # (the oss-cad bundle ships its own older glibc). Plain testbenches and all
+  # other tools still come from oss-cad-suite.
+  command -v /usr/bin/iverilog >/dev/null && { step "skip distro iverilog"; return 0; }
+  if [ "$(id -u)" = 0 ]; then
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update -qq && apt-get install -y -qq iverilog && step "distro iverilog OK"
+  else
+    sudo -n apt-get install -y iverilog || \
+      echo "NOTE: install a distro iverilog manually; cocotb needs a glibc-matched simulator"
+  fi
+}
+
 clone_repos() {
   [ -e "$HOME/riscv-tests" ] || git clone -q --depth 1 --recurse-submodules --shallow-submodules \
       https://github.com/riscv-software-src/riscv-tests "$HOME/riscv-tests"
@@ -104,6 +119,7 @@ EOF
   step "wrote ~/pulsar_env.sh"
 }
 
+install_distro_iverilog   # sequential: apt cannot run concurrently with itself
 install_oss_cad & P1=$!
 install_xpack_gcc & P2=$!
 install_verible & P3=$!
