@@ -22,9 +22,10 @@ Every claim in this README is backed by a committed artifact:
 | cocotb unit + core-level suites vs Python golden models, self-checking | [verif/cocotb/](verif/cocotb/) (`make -C verif/cocotb`) |
 
 Runs used: Yosys/nextpnr/SymbiYosys/Verilator/Icarus from the YosysHQ
-oss-cad-suite, riscof with the **sail-riscv 0.12 prebuilt reference
-simulator**, riscv-none-elf-gcc 15.2 (xPack). `scripts/setup_toolchain.sh`
-reproduces the environment.
+oss-cad-suite, riscof with the **sail-riscv prebuilt reference simulator**,
+and riscv-none-elf-gcc (xPack). Exact versions of every tool are recorded in
+[docs/results/toolchain_versions.txt](docs/results/toolchain_versions.txt);
+`scripts/setup_toolchain.sh` reproduces the environment.
 
 ## Architecture
 
@@ -222,11 +223,13 @@ comparison, and it is exactly why the pipeline exists.
 Critical-path narrative (pipeline): the path starts at the WB-stage load
 registers (`w_byte_off_q` and the returning data), runs through the load
 byte/halfword extraction and the writeback mux, through the WB-to-EX
-forwarding mux into the ALU operand, and ends in the ALU adder's carry
-chain. In other words: the price of a one-cycle load-use penalty with
-synchronous memories is that "extract the loaded value, forward it, and add
-with it" all share one cycle. See the first anticipated question for the
-improvement options and their costs.
+forwarding mux into the ALU operand and along the adder's carry chain, and
+terminates in the branch-resolution fan-out at the **BTB update port** (the
+tag write enable). In other words: the price of a one-cycle load-use
+penalty with synchronous memories is that "extract the loaded value,
+forward it, add with it, and decide what the branch predictor should learn"
+all share one cycle. See the first anticipated question for the improvement
+options and their costs.
 
 ## Anticipated questions
 

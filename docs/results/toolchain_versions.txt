@@ -1,0 +1,13 @@
+Tool versions used for every committed result
+
+Yosys 0.67+42 (git sha1 6f7123d1d-dirty, Release, Clang /usr/bin/clang++ 18.1.8)
+"nextpnr-ecp5" -- Next Generation Place and Route (Version nextpnr-0.10-94-g5eddc528)
+Verilator 5.051 devel rev v5.050-79-gf7ce38dbc (mod)
+icarus (cocotb/waves): Icarus Verilog version 12.0 (stable) ()
+icarus (oss-cad): Icarus Verilog version 14.0 (devel) (s20260301-300-g3c3f46099-dirty)
+SymbiYosys: oss-cad-suite 2026-07-19 build (with boolector/yices solvers)
+riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0
+Version	v0.0-4084-gf3e4d98b
+sail-riscv: 0.12
+cocotb 2.0.1
+riscof 1.25.3
