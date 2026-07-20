@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verible
+        run: |
+          curl -sSL https://github.com/chipsalliance/verible/releases/download/v0.0-4084-gf3e4d98b/verible-v0.0-4084-gf3e4d98b-linux-static-x86_64.tar.gz | tar -xz -C "$HOME"
+          echo "$HOME/verible-v0.0-4084-gf3e4d98b/bin" >> "$GITHUB_PATH"
+      - name: Style lint
+        run: |
+          verible-verilog-lint --rules_config_search \
+            rtl/*.sv rtl/pulsar_defs.svh verif/tb/*.sv verif/smoke/*.sv
+
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: YosysHQ/setup-oss-cad-suite@v3
+      - name: Install cocotb simulator (glibc-matched Icarus) and Python deps
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q iverilog
+          pip install cocotb pyelftools
+      - name: Tool-flow smoke test
+        run: bash scripts/smoke_flow.sh
+      - name: cocotb suite (unit + core-level vs golden ISS)
+        run: make -C verif/cocotb
+      - name: Synthesis elaboration (ECP5, both cores)
+        run: |
+          yosys -q -p "read_verilog -sv -I rtl rtl/pulsar_alu.sv rtl/pulsar_regfile.sv \
+            rtl/pulsar_decoder.sv rtl/pulsar_csr.sv rtl/pulsar_sc_core.sv; \
+            synth_ecp5 -top pulsar_sc_core" > /dev/null
+          yosys -q -p "read_verilog -sv -I rtl rtl/pulsar_alu.sv rtl/pulsar_regfile.sv \
+            rtl/pulsar_decoder.sv rtl/pulsar_csr.sv rtl/pulsar_btb.sv rtl/pulsar_hazard.sv \
+            rtl/pulsar_core.sv; synth_ecp5 -top pulsar_core" > /dev/null
