@@ -12,6 +12,7 @@ as a cycle-accurate stage/control chart:
 Usage: python3 scripts/wave_figs.py   (inside the WSL environment)
 """
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -116,7 +117,9 @@ class Trace:
         self.names = list(self.vcd.references_to_ids)
 
     def sig(self, suffix):
-        m = [n for n in self.names if n.endswith(suffix)]
+        # vector references carry a trailing [msb:lsb] in the VCD name
+        pat = re.compile(re.escape(suffix) + r"(\[\d+:\d+\])?$")
+        m = [n for n in self.names if pat.search(n)]
         return sorted(m, key=len)[0] if m else None
 
     def sample(self, suffix, times):
