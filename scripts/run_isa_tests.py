@@ -84,7 +84,7 @@ def compile_test(src, outdir):
     macros = TESTS / "isa" / "macros" / "scalar"
     run([
         GCC, f"-march={MARCH}", "-mabi=ilp32", "-static", "-mcmodel=medany",
-        "-fvisibility=hidden", "-nostdlib", "-nostartfiles",
+        "-fvisibility=hidden", "-nostdlib", "-nostartfiles", "-mno-relax",
         f"-I{env_p}", f"-I{macros}", f"-T{env_p / 'link.ld'}", str(src),
         "-o", str(elf),
     ])

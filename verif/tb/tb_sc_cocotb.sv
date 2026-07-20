@@ -32,7 +32,7 @@ module tb_sc_cocotb (
 
   pulsar_mem_model #(
       .SyncRead(1'b0),
-      .MemWords(65536)
+      .MemWords(1048576)
   ) u_mem (
       .clk_i(clk_i),
       .iaddr_i(imem_addr),

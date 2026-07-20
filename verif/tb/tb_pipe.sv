@@ -31,7 +31,7 @@ module tb_pipe;
 
   pulsar_mem_model #(
       .SyncRead(1'b1),
-      .MemWords(65536)
+      .MemWords(1048576)
   ) u_mem (
       .clk_i(clk),
       .iaddr_i(imem_addr),
@@ -48,14 +48,22 @@ module tb_pipe;
   longint cycles;
   longint max_cycles;
   logic [31:0] tohost_addr;
+  logic [31:0] sig_begin, sig_end;
+  string sig_file;
 
   initial begin
     string vcdfile;
     cycles = 0;
     max_cycles = 2_000_000;
     tohost_addr = 32'h0;
+    sig_begin = 32'h0;
+    sig_end = 32'h0;
+    sig_file = "";
     void'($value$plusargs("tohost=%h", tohost_addr));
     void'($value$plusargs("max_cycles=%d", max_cycles));
+    void'($value$plusargs("signature=%s", sig_file));
+    void'($value$plusargs("sig_begin=%h", sig_begin));
+    void'($value$plusargs("sig_end=%h", sig_end));
     if ($value$plusargs("vcd=%s", vcdfile)) begin
       $dumpfile(vcdfile);
       $dumpvars(0, tb_pipe);
@@ -63,6 +71,19 @@ module tb_pipe;
     repeat (5) @(posedge clk);
     rst <= 1'b0;
   end
+
+  // Architecture-test signature: dump [sig_begin, sig_end) as word hex
+  task automatic dump_signature();
+    int fd;
+    logic [31:0] a;
+    if (sig_file != "") begin
+      fd = $fopen(sig_file, "w");
+      for (a = sig_begin; a < sig_end; a += 4) begin
+        $fdisplay(fd, "%08x", u_mem.mem[(a - 32'h8000_0000) >> 2]);
+      end
+      $fclose(fd);
+    end
+  endtask
 
   always @(posedge clk) begin
     if (!rst) begin
@@ -75,6 +96,7 @@ module tb_pipe;
         if (dmem_addr == 32'h1000_0000) begin
           $write("%c", dmem_wdata[7:0]);
         end else if (dmem_addr == 32'h1000_0008) begin
+          dump_signature();
           $display("TB_EXIT code=%0d cycles=%0d", dmem_wdata, cycles);
           $finish;
         end else if (tohost_addr != 32'h0 && dmem_addr == tohost_addr) begin
