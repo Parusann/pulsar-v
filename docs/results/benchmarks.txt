@@ -1,0 +1,12 @@
+Benchmark measurements (pipelined vs single-cycle core)
+checksums verified against independent Python models
+
+kernel   core     cycles   instret     CPI  ldstall  flush  BTB acc  staticNT
+sort     pipe      85722     67273  1.2742    11175   3637   0.8383    0.2463
+sort     sc        67273     67273  1.0000        0      0   0.0000    0.2463
+matmul   pipe     540626    499750  1.0818        0  20438   0.8785    0.4033
+matmul   sc       499750    499750  1.0000        0      0   0.0000    0.4033
+crc32    pipe      28709     28705  1.0001        0      2   0.9961    0.0020
+crc32    sc        28705     28705  1.0000        0      0   0.0000    0.0020
+dhry     pipe      67749     63229  1.0715      700   1910   0.8421    0.2274
+dhry     sc        63229     63229  1.0000        0      0   0.0000    0.2274
