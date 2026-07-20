@@ -437,7 +437,8 @@ module pulsar_core #(
       .mepc_o(mepc),
       .instret_adj_i({1'b0, m_valid_q} + {1'b0, w_valid_q}),
       .instret_i(w_valid_q),
-      .ldstall_i(stall),
+      // a stall coinciding with a trap redirect is not a real interlock cycle
+      .ldstall_i(stall && !redirect),
       .flush_i(mispredict),
       .cf_i(e_valid_q && is_cf && !trap),
       .cftaken_i(e_valid_q && cf_taken && !trap),
@@ -632,6 +633,10 @@ module pulsar_core #(
   logic [3:0] w_rvfi_rmask_q, w_rvfi_wmask_q;
   logic [31:0] w_rvfi_mem_addr_q, w_rvfi_mem_wdata_q;
 
+  logic rvfi_store_rs2_fwd;
+  assign rvfi_store_rs2_fwd = m_is_store_q && (m_valid_q || m_trap_q) && wb_we &&
+      (w_rd_q != 5'd0) && (w_rd_q == m_rs2_q);
+
   always_ff @(posedge clk_i) begin
     w_rvfi_pc_q <= m_rvfi_pc_q;
     w_rvfi_next_pc_q <= m_rvfi_next_pc_q;
@@ -639,7 +644,11 @@ module pulsar_core #(
     w_rvfi_rs1_q <= m_rvfi_rs1_q;
     w_rvfi_rs2_q <= m_rvfi_rs2_q;
     w_rvfi_rs1_val_q <= m_rvfi_rs1_val_q;
-    w_rvfi_rs2_val_q <= m_rvfi_rs2_val_q;
+    // A store whose data arrives through the WB-to-MEM forward consumed a
+    // newer rs2 than the EX-time capture; report the value actually used.
+    // This applies to trapped stores too (their fwd_store is gated off in
+    // the datapath, but the architectural rs2 read is still the WB value).
+    w_rvfi_rs2_val_q <= rvfi_store_rs2_fwd ? wb_value : m_rvfi_rs2_val_q;
     w_rvfi_rmask_q <= m_rvfi_rmask_q;
     w_rvfi_wmask_q <= dmem_wstrb_o;
     w_rvfi_mem_addr_q <= (m_valid_q && (m_is_load_q || m_is_store_q))
