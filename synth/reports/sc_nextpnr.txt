@@ -1,0 +1,241 @@
+nextpnr-ecp5 --85k --package CABGA381 --speed 6 --freq 50 --seed 1
+top: synth_top_sc
+
+Info: Device utilisation:
+Info: 	          TRELLIS_IO:     167/    365    45%
+Info: 	              DP16KD:       0/    208     0%
+Info: 	          MULT18X18D:       0/    156     0%
+Info: 	             EHXPLLL:       0/      4     0%
+Info: 	          TRELLIS_FF:     770/  83640     0%
+Info: 	        TRELLIS_COMB:    3460/  83640     4%
+Info: Max frequency for clock '$glbnet$clk_i$TRELLIS_IO_IN': 39.11 MHz (FAIL at 50.00 MHz)
+Info: Max delay <async>                             -> posedge $glbnet$clk_i$TRELLIS_IO_IN: 11.92 ns
+Info: Max delay posedge $glbnet$clk_i$TRELLIS_IO_IN -> <async>                            : 11.73 ns
+Info:     routing clock net $glbnet$clk_i$TRELLIS_IO_IN using global 0
+Info: Critical path report for clock '$glbnet$clk_i$TRELLIS_IO_IN' (posedge -> posedge):
+Info:   clk-to-q  0.52  0.52 Source imem_rdata_q_TRELLIS_FF_Q_21.Q
+Info:                          Sink u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1.A
+Info:      logic  0.24  4.29 Source u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1.F
+Info:    routing  0.00  4.29 Net u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z (43,20) -> (43,20)
+Info:                          Sink u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z_PFUMX_ALUT_BLUT_LUT4_Z.F1
+Info:      logic  0.17  4.46 Source u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z_PFUMX_ALUT_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  4.46 Net u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z_PFUMX_ALUT_Z (43,20) -> (43,20)
+Info:                          Sink u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1.FXB
+Info:      logic  0.24  4.70 Source u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1.OFX
+Info:    routing  0.00  4.70 Net u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z (43,20) -> (43,20)
+Info:                          Sink u_core.u_regfile.regs.1.0_DO_2_LUT4_B_Z_PFUMX_ALUT_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:      logic  0.24  4.94 Source u_core.u_regfile.regs.1.0_DO_2_LUT4_B_Z_PFUMX_ALUT_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.47  6.41 Net u_core.u_regfile.regs.1.0_DO_2_LUT4_B_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z_L6MUX21_D1_Z[3] (43,20) -> (55,20)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.D
+Info:      logic  0.24  6.64 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  6.64 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT (55,20) -> (55,20)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:      logic  0.17  6.81 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  6.81 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1 (55,20) -> (55,20)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:      logic  0.24  7.05 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.70  8.75 Net u_core.alu_y_LUT4_Z_13_D_LUT4_Z_1_C[0] (55,20) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.B
+Info:      logic  0.45  9.19 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.19 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (50,24) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  9.27 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.27 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (50,24) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.27 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.27 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (50,24) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  9.34 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.34 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (50,24) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.34 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.34 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (50,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  9.41 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.41 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.41 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.41 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  9.48 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.48 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.48 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.48 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  9.55 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.55 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.55 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.55 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  9.62 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.62 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT$CCU2_FCI_INT (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.62 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.62 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN (51,24) -> (52,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0$CCU2_COMB0.FCI
+Info:      logic  0.07  9.69 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0$CCU2_COMB0.FCO
+Info:    routing  0.00  9.69 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0$CCU2_FCI_INT (52,24) -> (52,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0$CCU2_COMB1.FCI
+Info:      logic  0.00  9.69 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0$CCU2_COMB1.FCO
+Info:    routing  0.00  9.69 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT (52,24) -> (52,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:      logic  0.07  9.76 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.76 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN$CCU2_FCI_INT (52,24) -> (52,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.76 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.76 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT (52,24) -> (52,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:      logic  0.07  9.83 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.83 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (52,24) -> (52,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.83 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.83 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT (52,24) -> (52,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCI
+Info:      logic  0.07  9.90 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB0.FCO
+Info:    routing  0.00  9.90 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_FCI_INT (52,24) -> (52,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCI
+Info:      logic  0.00  9.90 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_COUT_CCU2C_CIN_COUT_CCU2C_CIN_COUT_CCU2C_CIN$CCU2_COMB1.FCO
+Info:    routing  0.00  9.90 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (52,24) -> (53,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  9.98 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.98 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (53,24) -> (53,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.98 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.98 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (53,24) -> (53,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  10.05 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  10.05 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (53,24) -> (53,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  10.05 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  10.05 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT_CIN (53,24) -> (53,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:      logic  0.07  10.12 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  10.12 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT$CCU2_FCI_INT (53,24) -> (53,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  10.12 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  10.12 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_CIN (53,24) -> (53,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1$CCU2_COMB0.FCI
+Info:      logic  0.07  10.19 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  10.19 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1$CCU2_FCI_INT (53,24) -> (53,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  10.19 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.83  11.46 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT[4] (54,24) -> (54,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1$CCU2_COMB0.FCI
+Info:      logic  0.07  11.98 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1$CCU2_COMB0.FCO
+Info:    routing  0.00  11.98 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1$CCU2_FCI_INT (54,24) -> (54,24)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1$CCU2_COMB1.FCI
+Info:      logic  0.00  11.98 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1$CCU2_COMB1.FCO
+Info:    routing  0.71  13.13 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT[5] (54,24) -> (54,23)
+Info:                          Sink u_core.next_pc_LUT4_Z_14_C_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.M
+Info:      logic  0.26  13.39 Source u_core.next_pc_LUT4_Z_14_C_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  0.00  13.39 Net u_core.next_pc_LUT4_Z_14_C_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_D1 (54,23) -> (54,23)
+Info:                          Sink u_core.next_pc_LUT4_Z_14_C_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:      logic  0.24  13.63 Source u_core.next_pc_LUT4_Z_14_C_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z_L6MUX21_Z_1_D1_L6MUX21_Z_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.53  15.16 Net u_core.next_pc_LUT4_Z_14_C_LUT4_Z_C_LUT4_Z_C_LUT4_D_Z[5] (54,23) -> (44,19)
+Info:                          Sink dmem_wstrb_o_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_2.D
+Info:      logic  0.24  15.40 Source dmem_wstrb_o_TRELLIS_FF_Q_DI_LUT4_Z_C_LUT4_Z_2.F
+Info:    routing  1.69  17.09 Net dmem_wstrb_o_TRELLIS_FF_Q_DI_LUT4_Z_C[3] (44,19) -> (51,29)
+Info:                          Sink u_core.next_pc_LUT4_Z_7_C_LUT4_Z_B_LUT4_Z_A_CCU2C_S0_S1_LUT4_A_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.M
+Info:      logic  0.26  17.35 Source u_core.next_pc_LUT4_Z_7_C_LUT4_Z_B_LUT4_Z_A_CCU2C_S0_S1_LUT4_A_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  17.35 Net u_core.next_pc_LUT4_Z_7_C_LUT4_Z_B_LUT4_Z_A_CCU2C_S0_S1_LUT4_A_Z_L6MUX21_Z_D1 (51,29) -> (51,29)
+Info:                          Sink u_core.next_pc_LUT4_Z_7_C_LUT4_Z_B_LUT4_Z_A_CCU2C_S0_S1_LUT4_A_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:      logic  0.24  17.59 Source u_core.next_pc_LUT4_Z_7_C_LUT4_Z_B_LUT4_Z_A_CCU2C_S0_S1_LUT4_A_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.69  19.28 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_S0_CCU2C_S0_S1_LUT4_D_Z_LUT4_A_Z[6] (51,29) -> (39,19)
+Info:                          Sink u_core.u_regfile.wdata_i_LUT4_Z_9.D
+Info:      logic  0.24  19.51 Source u_core.u_regfile.wdata_i_LUT4_Z_9.F
+Info: Critical path report for cross-domain path '<async>' -> 'posedge $glbnet$clk_i$TRELLIS_IO_IN':
+Info:    routing  7.79  7.79 Net imem_rdata_i[3]$TRELLIS_IO_IN (105,95) -> (47,20)
+Info:                          Sink imem_rdata_q_TRELLIS_FF_Q_3.M
+Info:      setup  0.00  7.79 Source imem_rdata_q_TRELLIS_FF_Q_3.M
+Info: Critical path report for cross-domain path 'posedge $glbnet$clk_i$TRELLIS_IO_IN' -> '<async>':
+Info:   clk-to-q  0.52  0.52 Source dmem_wdata_o_TRELLIS_FF_Q_5.Q
+Info:    routing  7.21  7.74 Net dmem_wdata_o[5]$TRELLIS_IO_OUT (46,23) -> (126,65)
+Warning: Max frequency for clock '$glbnet$clk_i$TRELLIS_IO_IN': 48.18 MHz (FAIL at 50.00 MHz)
+Info: Max delay <async>                             -> posedge $glbnet$clk_i$TRELLIS_IO_IN: 7.79 ns
+Info: Max delay posedge $glbnet$clk_i$TRELLIS_IO_IN -> <async>                            : 7.74 ns
+
+Warning: Max frequency for clock '$glbnet$clk_i$TRELLIS_IO_IN': 48.18 MHz (FAIL at 50.00 MHz)
+Warning: Max frequency for clock '$glbnet$clk_i$TRELLIS_IO_IN': 48.18 MHz (FAIL at 50.00 MHz)
+
+Info: Critical path report for clock '$glbnet$clk_i$TRELLIS_IO_IN' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.52  0.52 Source imem_rdata_q_TRELLIS_FF_Q_21.Q
+Info:    routing  2.42  2.95 Net imem_rdata_q[21] (48,36) -> (43,19)
+Info:                          Sink u_core.u_regfile.regs.1.8$DPRAM_COMB1.B
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  3.18 Source u_core.u_regfile.regs.1.8$DPRAM_COMB1.F
+Info:    routing  0.87  4.06 Net u_core.u_regfile.regs.1.0_DO_2[0] (43,19) -> (43,20)
+Info:                          Sink u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1.A
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  4.29 Source u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1.F
+Info:    routing  0.00  4.29 Net u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z (43,20) -> (43,20)
+Info:                          Sink u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z_PFUMX_ALUT_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.30-157.32
+Info:      logic  0.17  4.46 Source u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z_PFUMX_ALUT_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  4.46 Net u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z_PFUMX_ALUT_Z (43,20) -> (43,20)
+Info:                          Sink u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1.FXB
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.54-157.56
+Info:      logic  0.24  4.70 Source u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1.OFX
+Info:    routing  0.00  4.70 Net u_core.u_regfile.regs.1.0_DO_2_LUT4_B_1_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z (43,20) -> (43,20)
+Info:                          Sink u_core.u_regfile.regs.1.0_DO_2_LUT4_B_Z_PFUMX_ALUT_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.FXA
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:157.66-157.68
+Info:      logic  0.24  4.94 Source u_core.u_regfile.regs.1.0_DO_2_LUT4_B_Z_PFUMX_ALUT_Z_L6MUX21_D1_D0_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.47  6.41 Net u_core.u_regfile.regs.1.0_DO_2_LUT4_B_Z_PFUMX_ALUT_Z_L6MUX21_D1_Z_L6MUX21_D1_Z[3] (43,20) -> (55,20)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.D
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.24  6.64 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.F
+Info:    routing  0.00  6.64 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT (55,20) -> (55,20)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.F1
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:141.30-141.32
+Info:      logic  0.17  6.81 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_BLUT_LUT4_Z.OFX
+Info:    routing  0.00  6.81 Net u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1 (55,20) -> (55,20)
+Info:                          Sink u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.FXB
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:141.38-141.40
+Info:      logic  0.24  7.05 Source u_core.alu_y_LUT4_Z_9_D_LUT4_Z_1_D_CCU2C_S1_COUT_CCU2C_S1_COUT_LUT4_Z_B_LUT4_C_Z_L6MUX21_Z_D1_PFUMX_Z_ALUT_LUT4_Z.OFX
+Info:    routing  1.70  8.75 Net u_core.alu_y_LUT4_Z_13_D_LUT4_Z_1_C[0] (55,20) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.B
+Info:                          Defined in:
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/cells_map_trellis.v:108.23-108.24
+Info:      logic  0.45  9.19 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.19 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (50,24) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               rtl/pulsar_alu.sv:16.22-16.31
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.27 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.27 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (50,24) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.27 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.27 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (50,24) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               rtl/pulsar_alu.sv:16.22-16.31
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.34 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.34 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (50,24) -> (50,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.34 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.34 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (50,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI
+Info:                          Defined in:
+Info:                               rtl/pulsar_alu.sv:16.22-16.31
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/arith_map_ccu2c.v:74.7-80.4
+Info:                               /root/oss-cad-suite/lib/../share/yosys/lattice/ccu2c_sim.vh:9.9-9.13
+Info:      logic  0.07  9.41 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCO
+Info:    routing  0.00  9.41 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_FCI_INT (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCI
+Info:      logic  0.00  9.41 Source u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB1.FCO
+Info:    routing  0.00  9.41 Net u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN (51,24) -> (51,24)
+Info:                          Sink u_core.next_pc_PFUMX_Z_5_ALUT_LUT4_Z_D_LUT4_Z_A_CCU2C_S1_S0_CCU2C_S0_CIN_CCU2C_COUT_CIN_CCU2C_COUT_CIN_CCU2C_COUT$CCU2_COMB0.FCI

@@ -1,0 +1,22 @@
+
+8. Printing statistics.
+
+=== synth_top_sc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3159 wires
+     9012 wire bits
+     3159 public wires
+     9012 public wire bits
+        9 ports
+      167 port bits
+     4687 cells
+        5   $scopeinfo
+      191   CCU2C
+      155   L6MUX21
+     2842   LUT4
+      692   PFUMX
+       32   TRELLIS_DPR16X4
+      770   TRELLIS_FF
+
