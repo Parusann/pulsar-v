@@ -27,10 +27,12 @@ jobs:
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q iverilog
-          pip install "cocotb==2.0.1" pyelftools
-          # the oss-cad-suite bundle carries its own dev cocotb; make sure the
-          # pinned release (and its cocotb-config) wins on PATH
-          python3 -c 'import sysconfig; print(sysconfig.get_path("scripts"))' >> "$GITHUB_PATH"
+          # dedicated venv: the oss-cad-suite bundle carries its own dev
+          # cocotb, and the runner's `pip` and `python3` are different
+          # interpreters — a venv on GITHUB_PATH beats both ambiguities
+          python3 -m venv "$HOME/cocotb-venv"
+          "$HOME/cocotb-venv/bin/pip" -q install "cocotb==2.0.1" pyelftools
+          echo "$HOME/cocotb-venv/bin" >> "$GITHUB_PATH"
       - name: Tool-flow smoke test
         run: bash scripts/smoke_flow.sh
       - name: cocotb suite (unit + core-level vs golden ISS)
