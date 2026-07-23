@@ -184,6 +184,8 @@ riscv-arch-test rv32i_m/I suite: each test runs on the Verilator-built
 pipelined core and on the **sail-riscv 0.12 prebuilt reference simulator**
 (`--rv32`), and the signature regions are compared word-for-word. The HTML
 report is committed at [docs/compliance/report_I.html](docs/compliance/report_I.html).
+The rv32i_m/Zifencei suite (`fence.i`, 1/1) runs through the same flow; its
+report is committed at [docs/compliance/report_Zifencei.html](docs/compliance/report_Zifencei.html).
 
 One toolchain finding worth recording: with linker relaxation enabled,
 alignment padding inside the generated tests is emitted as 2-byte `c.nop`
@@ -302,6 +304,7 @@ make -C verif/cocotb                     # unit + core-level suites
 python3 scripts/run_isa_tests.py --core sc   --out docs/results/riscv_tests_sc.txt
 python3 scripts/run_isa_tests.py --core pipe --out docs/results/riscv_tests_pipe.txt
 bash scripts/run_compliance.sh I         # riscof vs sail -> docs/compliance/
+bash scripts/run_compliance.sh Zifencei
 bash verif/formal/run_formal.sh pipe     # riscv-formal -> verif/formal/logs/pipe/
 bash verif/formal/run_formal.sh sc
 bash synth/synth_ecp5.sh all             # -> synth/reports/
