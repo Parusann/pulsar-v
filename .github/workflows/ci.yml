@@ -5,6 +5,18 @@ on:
   pull_request:
 
 jobs:
+  browser-lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check browser model provenance
+        run: sha256sum -c docs/lab/build.sha256
+      - name: Test browser model and assembler
+        run: node --test lab/test.mjs
+
   lint:
     runs-on: ubuntu-latest
     steps:

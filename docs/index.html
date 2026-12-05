@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run RV32I assembly on the Pulsar-V CPU and inspect the five-stage pipeline, registers, and memory one clock at a time.">
+  <title>Pulsar-V CPU Lab · Parusan Natheeswaran</title>
+  <link rel="stylesheet" href="./lab/styles.css">
+  <script type="module" src="./lab/app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="./" aria-label="Pulsar-V lab home">Pulsar<span>–</span>V</a>
+      <nav aria-label="Project links">
+        <a href="https://parusann.github.io/#project-pulsar-v">Portfolio</a>
+        <a href="https://github.com/Parusann/pulsar-v">Source &amp; results</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Pulsar-V CPU Lab</h1>
+      <p>Run RISC-V assembly on Pulsar-V’s SystemVerilog core. Step through the pipeline, registers, and memory one clock at a time.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="editor" aria-labelledby="editor-heading">
+        <h2 id="editor-heading">Program</h2>
+        <label class="field" for="example">
+          Example
+          <select id="example">
+            <option value="forward">Operand forwarding</option>
+            <option value="load">Memory load and stall</option>
+            <option value="branch">Branch prediction</option>
+            <option value="custom" disabled>Custom program</option>
+          </select>
+        </label>
+        <form id="program-form">
+          <label class="field" for="assembly">
+            RV32I assembly
+            <textarea id="assembly" rows="12" maxlength="16384" spellcheck="false" autocapitalize="off"
+              autocomplete="off" aria-describedby="assembly-help"></textarea>
+          </label>
+          <div class="editor-actions">
+            <button type="submit" id="run" disabled>Run program</button>
+          </div>
+          <p id="run-status" class="status" role="status">Loading the CPU model…</p>
+        </form>
+        <details id="assembly-help">
+          <summary>Assembly and memory</summary>
+          <p>Use x0–x31 or ABI register names, labels such as <code>loop:</code>, and <code>#</code> comments. The editor accepts common RV32I arithmetic, shifts, branches, jumps, loads, and stores.</p>
+          <p>Enter up to 128 instructions. The lab maps 64 KiB of memory at <code>0x80000000</code>. Program code begins there. For data, try <code>lui x1, 0x80001</code> and <code>sw x2, 0(x1)</code>.</p>
+          <p>Execution stops at the end-of-program breakpoint, a trap, or the 256-cycle limit.</p>
+        </details>
+        <noscript>This lab needs JavaScript and WebAssembly to run the CPU model.</noscript>
+      </section>
+
+      <section class="simulation" aria-labelledby="pipeline-heading" aria-busy="true">
+        <div class="pipeline-header">
+          <h2 id="pipeline-heading">Five-stage pipeline</h2>
+          <span class="cycle-label" id="cycle-label">Cycle —</span>
+        </div>
+        <div class="model">
+          <svg id="pipeline" role="img" aria-label="Rotatable model of the five stages and their active datapaths"></svg>
+        </div>
+        <ol class="stages" id="stages" aria-label="Instructions by pipeline stage">
+          <li><span>IF <b>Fetch</b></span><code>—</code><small></small></li>
+          <li><span>ID <b>Decode</b></span><code>—</code><small></small></li>
+          <li><span>EX <b>Execute</b></span><code>—</code><small></small></li>
+          <li><span>MEM <b>Memory</b></span><code>—</code><small></small></li>
+          <li><span>WB <b>Writeback</b></span><code>—</code><small></small></li>
+        </ol>
+        <div class="simulation-controls">
+          <div class="step-buttons" aria-label="Step through the simulation">
+            <button type="button" id="previous" disabled aria-label="Previous cycle">‹</button>
+            <button type="button" id="next" disabled aria-label="Next cycle">›</button>
+          </div>
+          <label class="field" for="cycle">Clock cycle<input id="cycle" type="range" min="1" max="1" value="1" disabled></label>
+          <label class="field" for="angle"><span>View angle <output id="angle-label" for="angle">12°</output></span>
+            <input id="angle" type="range" min="-28" max="28" value="12">
+          </label>
+        </div>
+        <p id="cycle-event" class="cycle-event" aria-live="polite"></p>
+        <dl class="counts" aria-label="Counters through the selected cycle">
+          <div><dt>Retired</dt><dd id="retired-count">—</dd></div>
+          <div><dt>Load stalls</dt><dd id="stall-count">—</dd></div>
+          <div><dt>Mispredictions</dt><dd id="miss-count">—</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <div class="inspectors">
+      <section aria-labelledby="register-heading">
+        <h2 id="register-heading">Registers</h2>
+        <dl id="registers" class="register-grid"></dl>
+      </section>
+      <section aria-labelledby="memory-heading">
+        <h2 id="memory-heading">Recent memory accesses</h2>
+        <p id="memory-empty" class="muted">Memory reads and writes will appear here.</p>
+        <table id="memory" hidden>
+          <thead><tr><th scope="col">Address</th><th scope="col">Word</th><th scope="col">Latest access</th></tr></thead>
+          <tbody id="memory-rows"></tbody>
+        </table>
+      </section>
+    </div>
+    <footer><a href="https://github.com/Parusann/pulsar-v">Pulsar-V by Parusan Natheeswaran</a></footer>
+  </main>
+</body>
+</html>

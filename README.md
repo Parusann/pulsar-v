@@ -5,8 +5,41 @@
 An RV32I CPU in SystemVerilog, built twice: a **single-cycle core** as the
 measured baseline and a **5-stage pipeline** (IF/ID/EX/MEM/WB) with full
 forwarding, a load-use interlock, and a branch target buffer with 2-bit
-saturating counters. The point of the project is not the ISA — it is the
-verification and measurement stack around it.
+saturating counters.
+
+## Interactive CPU lab
+
+[Open the Pulsar-V CPU Lab](https://parusann.github.io/pulsar-v/)
+
+**Situation.** The two CPU implementations had reproducible verification and
+performance reports, but inspecting a pipeline hazard required running the
+simulation toolchain and reading waveforms.
+
+**Task.** Make it possible to run a small RISC-V program and inspect the
+pipelined core one clock at a time in a browser.
+
+**Action.** Built a WebAssembly model of the existing SystemVerilog core
+with Verilator, a synchronous memory model, and an RV32I assembly editor.
+Connected the core's stage and retirement signals to a rotatable 3D
+pipeline, a register inspector, and a memory access history.
+
+**Result.** The lab runs editable assembly entirely in the browser. Seven
+automated checks cover assembly encoding and validation, forwarding, memory
+timing, byte operations, branches, traps, and reset behavior. The load-use
+example matches the native Icarus trace, including the stall at cycle 5,
+the load of 21 into x3 at cycle 8, and the write of 42 into x4 at cycle 10.
+
+Run the published version, or serve the committed build locally with
+`python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and open
+`http://127.0.0.1:8000/`. The lab accepts up to 128 instructions from
+its supported RV32I subset and captures up to 256 simulated clock cycles.
+
+To rebuild after RTL or simulator changes, load Verilator and Emscripten in
+the shell and run `bash scripts/build_lab.sh`. The committed build uses
+Verilator 5.051 (`f7ce38dbc`, OSS CAD Suite) and Emscripten 4.0.21.
+Run `sha256sum -c docs/lab/build.sha256` and `node --test lab/test.mjs`
+to verify the build inputs and test the browser model. See
+[runtime notices](docs/lab/NOTICE.md) for the bundled components.
 
 ## The proof stack
 
