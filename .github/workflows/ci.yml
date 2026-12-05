@@ -31,7 +31,9 @@ jobs:
             rtl/*.sv rtl/pulsar_defs.svh verif/tb/*.sv verif/smoke/*.sv
 
   sim:
-    runs-on: ubuntu-latest
+    # cocotb 2.0.1 requires Python <=3.13. Keep the distro Python and Icarus
+    # on the same runner image so the VPI library matches the simulator.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: YosysHQ/setup-oss-cad-suite@v3
